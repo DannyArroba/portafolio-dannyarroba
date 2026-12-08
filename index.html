@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:title" content="Danny Arroba | Desarrollador de Software">
+  <meta property="og:description" content="Desarrollador full stack disponible para proyectos freelance y remotos.">
+  <meta property="og:image" content="https://dannyarroba.github.io/portafolio-dannyarroba/img/logo.png">
+  <meta name="theme-color" content="#0b0f1a">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -18,7 +24,7 @@
   <!-- Navegación -->
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#inicio" class="nav__logo">DA<span>.</span></a>
+      <a href="#inicio" class="nav__logo" aria-label="Danny Arroba, inicio"><img src="img/logo-96.webp" alt="" width="40" height="40"><span class="nav__name">DA<span class="nav__dot">.</span></span></a>
       <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -37,6 +43,7 @@
     <section class="hero" id="inicio">
       <div class="hero__grid" aria-hidden="true"></div>
       <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__fade" aria-hidden="true"></div>
       <div class="container hero__content">
         <p class="hero__tag"><span class="dot"></span> Disponible para proyectos freelance y remotos</p>
         <h1 class="hero__title" id="heroTitle">Hola, soy <span class="gradient">Danny Arroba</span></h1>
@@ -71,15 +78,13 @@
       <a href="#sobre-mi" class="hero__scroll" aria-label="Bajar"><span></span></a>
     </section>
 
-    <div class="divider" style="--from:var(--bg);--to:var(--bg)" aria-hidden="true">
-      <svg class="divider__waves" viewBox="0 24 150 28" preserveAspectRatio="none"><use href="#wave" x="48" y="0"/><use href="#wave" x="48" y="3"/><use href="#wave" x="48" y="5"/><use href="#wave" x="48" y="7"/></svg>
-    </div>
-
     <!-- Sobre mí -->
     <section class="section" id="sobre-mi">
       <div class="container about">
         <div class="about__avatar reveal">
-          <div class="avatar">DA</div>
+          <div class="avatar">
+            <img src="img/logo.webp" alt="Logo de Danny Arroba" width="640" height="640" loading="lazy">
+          </div>
         </div>
         <div class="about__text reveal">
           <p class="section__label">01 · Sobre mí</p>
@@ -240,17 +245,17 @@
                   <div class="skill__bar"><span></span></div>
                 </div>
               </li>
-              <li class="skill" style="--level:65">
+              <li class="skill" style="--level:85">
                 <img class="skill__icon" src="https://cdn.simpleicons.org/php/9da3e0" alt="" width="22" height="22" loading="lazy">
                 <div class="skill__info">
-                  <div class="skill__top"><span class="skill__name">PHP</span><span class="skill__lvl skill__lvl--mid">Intermedio</span><span class="skill__pct" data-pct="65">0%</span></div>
+                  <div class="skill__top"><span class="skill__name">PHP</span><span class="skill__lvl skill__lvl--adv">Avanzado</span><span class="skill__pct" data-pct="85">0%</span></div>
                   <div class="skill__bar"><span></span></div>
                 </div>
               </li>
-              <li class="skill" style="--level:70">
+              <li class="skill" style="--level:80">
                 <img class="skill__icon" src="https://cdn.simpleicons.org/mysql/6aa7d6" alt="" width="22" height="22" loading="lazy">
                 <div class="skill__info">
-                  <div class="skill__top"><span class="skill__name">MySQL</span><span class="skill__lvl skill__lvl--high">Intermedio alto</span><span class="skill__pct" data-pct="70">0%</span></div>
+                  <div class="skill__top"><span class="skill__name">MySQL</span><span class="skill__lvl skill__lvl--adv">Avanzado</span><span class="skill__pct" data-pct="80">0%</span></div>
                   <div class="skill__bar"><span></span></div>
                 </div>
               </li>

@@ -37,8 +37,10 @@ img, svg { display: block; }
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
 .nav.is-scrolled { background: rgba(11, 15, 26, .85); backdrop-filter: blur(10px); border-color: var(--border); }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-.nav__logo { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; }
-.nav__logo span { color: var(--primary); }
+.nav__logo { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; }
+.nav__logo img { width: 40px; height: 40px; border-radius: 50%; filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45)); transition: transform .4s; }
+.nav__logo:hover img { transform: rotate(-8deg) scale(1.08); }
+.nav__dot { color: var(--primary); }
 .nav__menu { display: flex; align-items: center; gap: 2rem; font-size: .95rem; }
 .nav__menu a:not(.btn) { color: var(--muted); transition: color .2s; }
 .nav__menu a:not(.btn):hover, .nav__menu a.is-active { color: var(--text); }
@@ -52,9 +54,9 @@ img, svg { display: block; }
 .nav__toggle.is-open span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
 
 /* ===== Hero / Banner ===== */
-.hero { position: relative; width: 100%; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 100px 0 60px; }
+.hero { position: relative; isolation: isolate; width: 100%; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 100px 0 60px; }
 .hero::before, .hero::after {
-  content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; z-index: 0;
+  content: ""; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; z-index: -1;
 }
 .hero::before { width: 480px; height: 480px; background: var(--primary); top: -120px; right: -100px; animation: float 10s ease-in-out infinite; }
 .hero::after { width: 420px; height: 420px; background: var(--secondary); bottom: -140px; left: -120px; animation: float 12s ease-in-out infinite reverse; }
@@ -62,8 +64,9 @@ img, svg { display: block; }
   position: absolute; inset: 0; z-index: 0;
   background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 60px 60px; opacity: .35;
-  mask-image: radial-gradient(ellipse 120% 100% at center, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 120% 100% at center, #000 45%, transparent 100%);
+  /* Se desvanece arriba y abajo para fundirse con la siguiente sección */
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 55%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 55%, transparent 92%);
 }
 .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 /* Velo suave detrás del texto para que el fondo animado no le quite legibilidad */
@@ -74,6 +77,8 @@ img, svg { display: block; }
 .hero__title .word { display: inline-block; white-space: nowrap; }
 .hero__title .char { display: inline-block; will-change: transform; }
 .hero__title .gradient .char { -webkit-text-fill-color: currentColor; }
+/* Funde el final del banner con la sección siguiente (sin cortes) */
+.hero__fade { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 0; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg) 90%); }
 .hero__content { position: relative; z-index: 1; }
 .hero__text strong { color: var(--text); }
 .hero__tag { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem 1rem; border: 1px solid var(--border); border-radius: 999px; font-size: .85rem; color: var(--muted); background: rgba(21, 28, 51, .6); }
@@ -100,12 +105,13 @@ img, svg { display: block; }
 
 /* ===== Sobre mí ===== */
 .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: center; }
-.avatar {
-  aspect-ratio: 1; width: 100%; max-width: 340px; margin-inline: auto; border-radius: 30px;
-  display: grid; place-items: center; font-family: var(--font-head); font-size: 6rem; font-weight: 700;
-  background: linear-gradient(135deg, var(--primary), var(--secondary)); color: var(--bg);
-  box-shadow: 20px 20px 0 -2px var(--bg), 20px 20px 0 0 var(--primary);
+.avatar { position: relative; width: 100%; max-width: 360px; margin-inline: auto; aspect-ratio: 1; }
+.avatar::before {
+  content: ""; position: absolute; inset: -14px; border-radius: 50%; z-index: 0;
+  background: conic-gradient(from 0deg, var(--primary), var(--secondary), transparent 40%, var(--primary) 70%, transparent);
+  filter: blur(18px); opacity: .55; animation: spin 10s linear infinite;
 }
+.avatar img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 25px rgba(56, 189, 248, .35)); animation: bob 6s ease-in-out infinite; }
 .about__text .section__title { margin-bottom: 1.5rem; }
 .about__text p { color: var(--muted); margin-bottom: 1rem; }
 .about__text strong { color: var(--text); }
@@ -243,6 +249,8 @@ img, svg { display: block; }
 @keyframes wave { 0% { transform: translate3d(-90px, 0, 0); } 100% { transform: translate3d(85px, 0, 0); } }
 @keyframes bubble { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(var(--drift, 10px), -160px) scale(1); opacity: 0; } }
 @keyframes shine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-10px); } }
 @keyframes float { 50% { transform: translate(30px, 40px); } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
@@ -262,7 +270,7 @@ img, svg { display: block; }
   }
   .nav__menu.is-open { transform: none; }
   .about { grid-template-columns: 1fr; gap: 3rem; }
-  .avatar { max-width: 240px; font-size: 4.5rem; }
+  .avatar { max-width: 260px; }
   .section { padding: 80px 0; }
   .divider { height: 60px; }
   .divider + .section { padding-top: 50px; }

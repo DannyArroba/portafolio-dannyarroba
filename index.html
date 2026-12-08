@@ -33,21 +33,28 @@
     <!-- Banner -->
     <section class="hero" id="inicio">
       <div class="hero__grid" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__lens" id="heroLens" aria-hidden="true"></div>
       <div class="container hero__content">
-        <p class="hero__tag"><span class="dot"></span> Disponible para nuevos proyectos</p>
-        <h1 class="hero__title">Hola, soy <span class="gradient">Danny Arroba</span></h1>
+        <p class="hero__tag"><span class="dot"></span> Disponible para proyectos freelance y remotos</p>
+        <h1 class="hero__title" id="heroTitle">Hola, soy <span class="gradient">Danny Arroba</span></h1>
         <p class="hero__role">
           Ingeniero en Tecnologías de la Información · <span id="typed">Desarrollador de Software</span><span class="cursor">|</span>
         </p>
         <p class="hero__text">
           Construyo sitios web, tiendas en línea y aplicaciones que resuelven problemas reales:
           desde turismo local hasta reconocimiento facial y seguimiento deportivo.
+          Me encanta colaborar en <strong>proyectos freelance</strong> y trabajar <strong>100% remoto</strong>
+          con equipos de cualquier parte del mundo.
         </p>
         <div class="hero__actions">
           <a href="#proyectos" class="btn">Ver proyectos</a>
           <a href="#contacto" class="btn btn--ghost">Contáctame</a>
         </div>
         <div class="hero__social">
+          <a href="https://github.com/DannyArroba" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+          </a>
           <a href="https://www.linkedin.com/in/danny-erick-arroba-andi" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
           </a>
@@ -81,8 +88,20 @@
             Trabajo tanto en el <strong>frontend</strong> con React y Tailwind como en el
             <strong>backend</strong> con Node.js y PHP, y despliego mis proyectos con Docker.
             Mi tesis de grado consistió en un sistema de registro de asistencia mediante
-            <strong>reconocimiento facial</strong> desplegado en un servidor universitario.
+            <strong>reconocimiento facial</strong> desplegado en un servidor universitario,
+            usando el modelo <strong>SSD Tiny Face</strong> para la detección de rostros.
           </p>
+          <p>
+            Me interesa especialmente participar en <strong>proyectos freelance</strong> y en
+            <strong>equipos remotos</strong>: me organizo bien a distancia, me comunico de forma
+            clara y cumplo los tiempos acordados, sin importar la zona horaria.
+          </p>
+          <ul class="work-modes">
+            <li><span>🌎</span> Trabajo remoto</li>
+            <li><span>💼</span> Freelance</li>
+            <li><span>🤝</span> Proyectos por contrato</li>
+            <li><span>🕒</span> Horario flexible</li>
+          </ul>
           <div class="stats">
             <div class="stat"><span class="stat__num" data-count="5">0</span><span class="stat__label">Proyectos destacados</span></div>
             <div class="stat"><span class="stat__num" data-count="10">0</span><span class="stat__label">Tecnologías</span></div>
@@ -109,22 +128,25 @@
             <span class="timeline__badge">Proyecto de titulación</span>
             <h3>Registro de asistencia con reconocimiento facial</h3>
             <p class="timeline__place">Servidor universitario</p>
-            <p>Sistema web que registra la asistencia detectando rostros, con frontend en React y API en Node.js desplegada en la infraestructura de la universidad.</p>
-            <ul class="tags"><li>React</li><li>Node.js</li><li>Visión por computador</li></ul>
+            <p>Sistema web que registra la asistencia detectando rostros con el modelo SSD Tiny Face, con frontend en React y API en Node.js desplegada en la infraestructura de la universidad.</p>
+            <ul class="tags"><li>React</li><li>Node.js</li><li>SSD Tiny Face</li><li>Visión por computador</li></ul>
+            <a class="link-arrow" href="https://github.com/DannyArroba/asistencia-facial-ssd" target="_blank" rel="noopener">Ver código en GitHub →</a>
           </article>
           <article class="timeline__item reveal">
             <span class="timeline__badge">Desarrollo web</span>
             <h3>Sitios turísticos del cantón Mera</h3>
             <p class="timeline__place">Mera, Pastaza</p>
-            <p>Páginas web para dar a conocer los atractivos turísticos del cantón y atraer visitantes.</p>
+            <p>Sitio web <strong>meraecuador.com</strong> que da a conocer y recomienda 6 lugares turísticos del cantón para atraer visitantes.</p>
             <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="link-arrow" href="https://meraecuador.com" target="_blank" rel="noopener">Visitar meraecuador.com →</a>
           </article>
           <article class="timeline__item reveal">
             <span class="timeline__badge">E-commerce</span>
             <h3>Tienda dropshipping</h3>
             <p class="timeline__place">Shopify</p>
-            <p>Configuración y personalización de una tienda dropshipping: catálogo, pagos y experiencia de compra.</p>
-            <ul class="tags"><li>Shopify</li><li>E-commerce</li></ul>
+            <p>Creación y personalización de <strong>Ryvenly</strong>, una tienda dropshipping en Shopify: catálogo, pagos y experiencia de compra.</p>
+            <ul class="tags"><li>Shopify</li><li>Dropshipping</li><li>E-commerce</li></ul>
+            <a class="link-arrow" href="https://ryvenly.com" target="_blank" rel="noopener">Visitar ryvenly.com →</a>
           </article>
         </div>
       </div>
@@ -184,8 +206,11 @@
             <div class="project__cover project__cover--2"><span>🧑‍💻</span></div>
             <div class="project__body">
               <h3>Asistencia con reconocimiento facial</h3>
-              <p>Mi tesis: registro automático de asistencia detectando rostros, desplegado en un servidor universitario.</p>
-              <ul class="tags"><li>React</li><li>Node.js</li><li>Detección facial</li></ul>
+              <p>Mi tesis: registro automático de asistencia detectando rostros con SSD Tiny Face, desplegado en un servidor universitario.</p>
+              <ul class="tags"><li>React</li><li>Node.js</li><li>SSD Tiny Face</li><li>Detección facial</li></ul>
+              <div class="project__links">
+                <a href="https://github.com/DannyArroba/asistencia-facial-ssd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg> Código</a>
+              </div>
             </div>
           </article>
           <article class="project reveal" data-cat="fullstack ecommerce">
@@ -199,19 +224,38 @@
           <article class="project reveal" data-cat="web">
             <div class="project__cover project__cover--4"><span>🌿</span></div>
             <div class="project__body">
-              <h3>Turismo cantón Mera</h3>
-              <p>Sitios web que promocionan los atractivos naturales y turísticos del cantón Mera.</p>
+              <h3>Mera Ecuador · Turismo</h3>
+              <p>Sitio web que promociona el cantón Mera (Pastaza) y recomienda sus 6 principales lugares turísticos.</p>
               <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="project__links">
+                <a href="https://meraecuador.com" target="_blank" rel="noopener">↗ meraecuador.com</a>
+              </div>
             </div>
           </article>
           <article class="project reveal" data-cat="ecommerce">
             <div class="project__cover project__cover--5"><span>📦</span></div>
             <div class="project__body">
-              <h3>Tienda dropshipping</h3>
+              <h3>Ryvenly · Tienda dropshipping</h3>
               <p>Tienda en Shopify con modelo dropshipping: catálogo, pasarela de pago y diseño personalizado.</p>
-              <ul class="tags"><li>Shopify</li><li>E-commerce</li></ul>
+              <ul class="tags"><li>Shopify</li><li>Dropshipping</li><li>E-commerce</li></ul>
+              <div class="project__links">
+                <a href="https://ryvenly.com" target="_blank" rel="noopener">↗ ryvenly.com</a>
+              </div>
             </div>
           </article>
+        </div>
+
+        <div class="github reveal">
+          <div class="github__head">
+            <div>
+              <h3>Mis contribuciones en GitHub</h3>
+              <p>Código, proyectos y actividad reciente en <strong>@DannyArroba</strong>.</p>
+            </div>
+            <a href="https://github.com/DannyArroba" class="btn btn--ghost" target="_blank" rel="noopener">Ver perfil de GitHub</a>
+          </div>
+          <a class="github__chart" href="https://github.com/DannyArroba" target="_blank" rel="noopener">
+            <img src="https://ghchart.rshah.org/38bdf8/DannyArroba" alt="Gráfico de contribuciones de DannyArroba en GitHub" loading="lazy">
+          </a>
         </div>
       </div>
     </section>
@@ -221,7 +265,7 @@
       <div class="container contact reveal">
         <p class="section__label">05 · Contacto</p>
         <h2 class="section__title">¿Trabajamos juntos?</h2>
-        <p class="contact__text">Si tienes un proyecto en mente o quieres conversar, escríbeme. Respondo lo antes posible.</p>
+        <p class="contact__text">¿Tienes un proyecto freelance o buscas a alguien para tu equipo remoto? Escríbeme y conversamos. Respondo lo antes posible.</p>
         <div class="contact__cards">
           <a class="contact__card" href="mailto:danny.arrobaa@gmail.com">
             <span class="contact__icon">✉</span>
@@ -237,6 +281,11 @@
             <span class="contact__icon">in</span>
             <span class="contact__label">LinkedIn</span>
             <span class="contact__value">danny-erick-arroba-andi</span>
+          </a>
+          <a class="contact__card" href="https://github.com/DannyArroba" target="_blank" rel="noopener">
+            <span class="contact__icon contact__icon--svg"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></span>
+            <span class="contact__label">GitHub</span>
+            <span class="contact__value">DannyArroba</span>
           </a>
         </div>
         <button class="btn btn--ghost copy" id="copyEmail" type="button">Copiar correo</button>

@@ -132,8 +132,8 @@ copyBtn.addEventListener("click", async () => {
 });
 
 // ===== Banner dinámico: lluvia de código y tecnologías =====
-// Al pasar el mouse, los símbolos del fondo se apartan alrededor de un círculo invisible.
-// El texto del banner nunca se mueve ni se distorsiona.
+// Al pasar el mouse, los símbolos del fondo y las letras del título se apartan
+// alrededor de un círculo invisible.
 (() => {
   const hero = document.getElementById("inicio");
   const canvas = document.getElementById("heroCanvas");
@@ -271,6 +271,82 @@ copyBtn.addEventListener("click", async () => {
     }
   }
 
+  // --- Letras del título que se apartan alrededor del círculo ---
+  const title = document.getElementById("heroTitle");
+  let chars = [];
+
+  function splitTitle(node) {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
+          const word = document.createElement("span");
+          word.className = "word";
+          [...part].forEach((c) => {
+            const span = document.createElement("span");
+            span.className = "char";
+            span.textContent = c;
+            word.appendChild(span);
+          });
+          frag.appendChild(word);
+        });
+        child.replaceWith(frag);
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        splitTitle(child);
+      }
+    });
+  }
+
+  function lerpColor(a, b, t) {
+    const ha = a.match(/\w\w/g).map((x) => parseInt(x, 16));
+    const hb = b.match(/\w\w/g).map((x) => parseInt(x, 16));
+    return `rgb(${ha.map((v, i) => Math.round(v + (hb[i] - v) * t)).join(",")})`;
+  }
+
+  if (title && !reduceMotion) {
+    title.setAttribute("aria-label", title.textContent.replace(/\s+/g, " ").trim());
+    splitTitle(title);
+    [...title.children].forEach((el) => el.setAttribute("aria-hidden", "true"));
+    // Mantiene el degradado del nombre coloreando cada letra
+    const gradChars = title.querySelectorAll(".gradient .char");
+    gradChars.forEach((c, i) => (c.style.color = lerpColor("38bdf8", "a78bfa", i / Math.max(gradChars.length - 1, 1))));
+    chars = [...title.querySelectorAll(".char")].map((el) => ({ el, cx: 0, cy: 0, ox: 0, oy: 0, r: 0 }));
+  }
+
+  // Posición de cada letra (sin transformaciones) relativa al banner
+  function measureChars() {
+    const hr = hero.getBoundingClientRect();
+    chars.forEach((c) => {
+      c.el.style.transform = "";
+      c.ox = c.oy = c.r = 0;
+      const r = c.el.getBoundingClientRect();
+      c.cx = r.left - hr.left + r.width / 2;
+      c.cy = r.top - hr.top + r.height / 2;
+    });
+  }
+
+  function updateChars() {
+    for (const c of chars) {
+      let tx = 0, ty = 0, tr = 0;
+      if (mouse.active) {
+        const [px, py, f] = displace(c.cx, c.cy);
+        tx = px - c.cx;
+        ty = py - c.cy;
+        tr = f * (c.cx < mouse.x ? -25 : 25);
+      }
+      c.ox += (tx - c.ox) * 0.18;
+      c.oy += (ty - c.oy) * 0.18;
+      c.r += (tr - c.r) * 0.18;
+      if (!mouse.active && Math.abs(c.ox) < 0.05 && Math.abs(c.oy) < 0.05) {
+        if (c.el.style.transform) { c.el.style.transform = ""; c.ox = c.oy = c.r = 0; }
+        continue;
+      }
+      c.el.style.transform = `translate(${c.ox.toFixed(2)}px, ${c.oy.toFixed(2)}px) rotate(${c.r.toFixed(2)}deg)`;
+    }
+  }
+
   // --- Mouse (solo dispositivos con puntero; en táctil no hay efecto) ---
   hero.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
@@ -294,6 +370,7 @@ copyBtn.addEventListener("click", async () => {
     ctx.clearRect(0, 0, w, h);
     drawStreams();
     drawLogos();
+    updateChars();
     rafId = visible && !document.hidden ? requestAnimationFrame(frame) : null;
   }
   const start = () => { if (!rafId && visible && !document.hidden) rafId = requestAnimationFrame(frame); };
@@ -307,9 +384,12 @@ copyBtn.addEventListener("click", async () => {
     if (hero.clientWidth === lastW && Math.abs(hero.clientHeight - lastH) < 80) return;
     lastW = hero.clientWidth; lastH = hero.clientHeight;
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(resize, 120);
+    resizeTimer = setTimeout(() => { resize(); measureChars(); }, 120);
   }).observe(hero);
+  // Vuelve a medir las letras cuando cargan las fuentes (cambian de tamaño)
+  if (document.fonts) document.fonts.ready.then(measureChars);
 
   resize();
+  measureChars();
   start();
 })();

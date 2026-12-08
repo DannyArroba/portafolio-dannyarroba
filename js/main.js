@@ -131,22 +131,21 @@ copyBtn.addEventListener("click", async () => {
   setTimeout(() => (copyBtn.textContent = "Copiar correo"), 2000);
 });
 
-// ===== Banner dinámico: lluvia de código + lente que distorsiona =====
+// ===== Banner dinámico: lluvia de código y tecnologías =====
+// Al pasar el mouse, los símbolos del fondo se apartan alrededor de un círculo invisible.
+// El texto del banner nunca se mueve ni se distorsiona.
 (() => {
   const hero = document.getElementById("inicio");
   const canvas = document.getElementById("heroCanvas");
-  const lens = document.getElementById("heroLens");
-  const title = document.getElementById("heroTitle");
   if (!hero || !canvas) return;
 
   const ctx = canvas.getContext("2d");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const RADIUS = 90; // radio del circulito
   const DIGITS = "01{}<>/=;$#*+".split("");
   const TECHS = ["React", "Node.js", "PHP", "JavaScript", "HTML5", "CSS3", "Docker", "Git", "GitHub", "Tailwind", "API REST", "Shopify", "npm", "</>", "{ }", "SQL"];
   const COLORS = ["56,189,248", "167,139,250"]; // primary / secondary
 
-  let w = 0, h = 0, dpr = 1;
+  let w = 0, h = 0, scale = 1, radius = 90;
   let streams = [];
   let logos = [];
   const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
@@ -156,25 +155,28 @@ copyBtn.addEventListener("click", async () => {
 
   // --- Columnas de números que caen ---
   function makeStream(x, randomY = true) {
-    const len = (rand(6, 16)) | 0;
+    const size = rand(12, 16) * scale;
+    const len = rand(6, 16) | 0;
     return {
       x,
-      y: randomY ? rand(-h, h) : rand(-300, -40),
-      speed: rand(0.6, 1.8),
-      size: rand(12, 16),
+      y: randomY ? rand(-h * 0.5, h) : rand(-300, -40),
+      speed: rand(0.6, 1.8) * scale,
+      size,
       chars: Array.from({ length: len }, () => pick(DIGITS)),
       color: pick(COLORS),
       alpha: rand(0.12, 0.3),
     };
   }
 
-  // --- Logotipos / nombres de tecnologías que caen ---
-  function makeLogo(randomY = true) {
+  // --- Nombres de tecnologías que caen (repartidos por franjas para cubrir todo el ancho) ---
+  function makeLogo(slot, total, randomY = true) {
+    const band = w / total;
     return {
-      x: rand(30, w - 30),
-      y: randomY ? rand(-h, h) : rand(-200, -40),
-      speed: rand(0.3, 0.8),
-      size: rand(13, 18),
+      slot,
+      x: band * slot + rand(band * 0.15, band * 0.85),
+      y: randomY ? rand(-h * 0.3, h) : rand(-200, -40),
+      speed: rand(0.3, 0.8) * scale,
+      size: rand(13, 18) * scale,
       text: pick(TECHS),
       color: pick(COLORS),
       alpha: rand(0.18, 0.35),
@@ -184,26 +186,35 @@ copyBtn.addEventListener("click", async () => {
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = hero.clientWidth;
     h = hero.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const gap = 34;
+
+    // Escala según la pantalla: más pequeño y más denso en celulares
+    scale = w < 480 ? 0.8 : w < 900 ? 0.9 : 1;
+    radius = w < 480 ? 60 : 90;
+
+    // Columnas repartidas de borde a borde
+    const cols = Math.max(10, Math.round(w / (30 * scale)));
+    const gap = w / cols;
     streams = [];
-    for (let x = gap / 2; x < w; x += gap) if (Math.random() < 0.55) streams.push(makeStream(x));
-    logos = Array.from({ length: Math.max(6, Math.round(w / 130)) }, () => makeLogo());
-    measureChars();
+    for (let i = 0; i < cols; i++) if (Math.random() < 0.6) streams.push(makeStream(gap * (i + 0.5)));
+
+    const total = Math.max(5, Math.round(w / 150));
+    logos = Array.from({ length: total }, (_, i) => makeLogo(i, total));
   }
 
-  // Empuja un punto hacia afuera del círculo del mouse
+  // Empuja un punto hacia afuera del círculo invisible del mouse
   function displace(x, y) {
     const dx = x - mouse.x, dy = y - mouse.y;
     const dist = Math.hypot(dx, dy);
-    if (dist >= RADIUS * 1.6 || dist === 0) return [x, y, 0];
-    const force = Math.pow(1 - dist / (RADIUS * 1.6), 2);
-    const push = force * RADIUS * 0.9;
+    const reach = radius * 1.6;
+    if (dist >= reach || dist === 0) return [x, y, 0];
+    const force = Math.pow(1 - dist / reach, 2);
+    const push = force * radius * 0.9;
     return [x + (dx / dist) * push, y + (dy / dist) * push, force];
   }
 
@@ -217,8 +228,8 @@ copyBtn.addEventListener("click", async () => {
         if (cy < -20 || cy > h + 20) continue;
         const [px, py, f] = displace(s.x, cy);
         const fade = 1 - i / s.chars.length;
-        const a = (i === 0 ? s.alpha * 2.2 : s.alpha * fade) + f * 0.4;
-        ctx.fillStyle = `rgba(${i === 0 ? "230,233,242" : s.color},${Math.min(a, 0.85)})`;
+        const a = (i === 0 ? s.alpha * 2.2 : s.alpha * fade) + f * 0.3;
+        ctx.fillStyle = `rgba(${i === 0 ? "230,233,242" : s.color},${Math.min(a, 0.75)})`;
         ctx.fillText(s.chars[i], px, py);
       }
       if (!reduceMotion) {
@@ -237,8 +248,8 @@ copyBtn.addEventListener("click", async () => {
       ctx.rotate(l.rot + f * 0.6);
       ctx.font = `700 ${l.size}px "Space Grotesk", sans-serif`;
       const tw = ctx.measureText(l.text).width;
-      const bw = tw + 22, bh = l.size + 14;
-      const a = Math.min(l.alpha + f * 0.4, 0.8);
+      const bw = tw + 22 * scale, bh = l.size + 14 * scale;
+      const a = Math.min(l.alpha + f * 0.3, 0.7);
       ctx.strokeStyle = `rgba(${l.color},${a})`;
       ctx.fillStyle = `rgba(${l.color},${a * 0.12})`;
       ctx.lineWidth = 1;
@@ -247,7 +258,7 @@ copyBtn.addEventListener("click", async () => {
       else ctx.rect(-bw / 2, -bh / 2, bw, bh);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = `rgba(${l.color},${Math.min(a + 0.1, 0.9)})`;
+      ctx.fillStyle = `rgba(${l.color},${Math.min(a + 0.1, 0.8)})`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(l.text, 0, 1);
@@ -255,98 +266,21 @@ copyBtn.addEventListener("click", async () => {
       if (!reduceMotion) {
         l.y += l.speed;
         l.rot += l.spin;
-        if (l.y > h + 40) Object.assign(l, makeLogo(false));
+        if (l.y > h + 40) Object.assign(l, makeLogo(l.slot, logos.length, false));
       }
     }
   }
 
-  // --- Letras del título que se apartan alrededor del círculo ---
-  let chars = [];
-  function splitTitle(node) {
-    [...node.childNodes].forEach((child) => {
-      if (child.nodeType === Node.TEXT_NODE) {
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part));
-          const word = document.createElement("span");
-          word.className = "word";
-          [...part].forEach((c) => {
-            const span = document.createElement("span");
-            span.className = "char";
-            span.textContent = c;
-            word.appendChild(span);
-          });
-          frag.appendChild(word);
-        });
-        child.replaceWith(frag);
-      } else if (child.nodeType === Node.ELEMENT_NODE) {
-        splitTitle(child);
-      }
-    });
-  }
-
-  function lerpColor(a, b, t) {
-    const ha = a.match(/\w\w/g).map((x) => parseInt(x, 16));
-    const hb = b.match(/\w\w/g).map((x) => parseInt(x, 16));
-    return `rgb(${ha.map((v, i) => Math.round(v + (hb[i] - v) * t)).join(",")})`;
-  }
-
-  if (title) {
-    title.setAttribute("aria-label", title.textContent.replace(/\s+/g, " ").trim());
-    splitTitle(title);
-    [...title.children].forEach((el) => el.setAttribute("aria-hidden", "true"));
-    // Mantiene el degradado del nombre coloreando cada letra
-    const gradChars = title.querySelectorAll(".gradient .char");
-    gradChars.forEach((c, i) => (c.style.color = lerpColor("38bdf8", "a78bfa", i / Math.max(gradChars.length - 1, 1))));
-    chars = [...title.querySelectorAll(".char")].map((el) => ({ el, cx: 0, cy: 0, ox: 0, oy: 0, r: 0 }));
-  }
-
-  function measureChars() {
-    const hr = hero.getBoundingClientRect();
-    chars.forEach((c) => {
-      c.el.style.transform = "";
-      const r = c.el.getBoundingClientRect();
-      c.cx = r.left - hr.left + r.width / 2;
-      c.cy = r.top - hr.top + r.height / 2;
-    });
-  }
-
-  function updateChars() {
-    for (const c of chars) {
-      let tx = 0, ty = 0, tr = 0;
-      if (mouse.active) {
-        const [px, py, f] = displace(c.cx, c.cy);
-        tx = px - c.cx;
-        ty = py - c.cy;
-        tr = f * (c.cx < mouse.x ? -25 : 25);
-      }
-      c.ox += (tx - c.ox) * 0.18;
-      c.oy += (ty - c.oy) * 0.18;
-      c.r += (tr - c.r) * 0.18;
-      if (Math.abs(c.ox) < 0.05 && Math.abs(c.oy) < 0.05 && !mouse.active) {
-        if (c.ox || c.oy) { c.el.style.transform = ""; c.ox = c.oy = c.r = 0; }
-        continue;
-      }
-      c.el.style.transform = `translate(${c.ox.toFixed(2)}px, ${c.oy.toFixed(2)}px) rotate(${c.r.toFixed(2)}deg)`;
-    }
-  }
-
-  // --- Mouse ---
+  // --- Mouse (solo dispositivos con puntero; en táctil no hay efecto) ---
   hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
     const r = hero.getBoundingClientRect();
     mouse.tx = e.clientX - r.left;
     mouse.ty = e.clientY - r.top;
     if (!mouse.active) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
     mouse.active = true;
-    lens.classList.add("is-active");
   });
-  hero.addEventListener("pointerleave", () => {
-    mouse.active = false;
-    lens.classList.remove("is-active");
-  });
-  hero.addEventListener("pointerdown", () => lens.style.setProperty("scale", "1.25"));
-  window.addEventListener("pointerup", () => lens.style.removeProperty("scale"));
+  hero.addEventListener("pointerleave", () => { mouse.active = false; });
 
   // --- Bucle de animación (se pausa si el banner no se ve) ---
   let visible = true, rafId = null;
@@ -354,14 +288,12 @@ copyBtn.addEventListener("click", async () => {
     if (mouse.active) {
       mouse.x += (mouse.tx - mouse.x) * 0.2;
       mouse.y += (mouse.ty - mouse.y) * 0.2;
-      lens.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
     } else {
-      mouse.x += (-9999 - mouse.x) * 0.02; // se aleja suavemente
+      mouse.x = mouse.y = -9999;
     }
     ctx.clearRect(0, 0, w, h);
     drawStreams();
     drawLogos();
-    updateChars();
     rafId = visible && !document.hidden ? requestAnimationFrame(frame) : null;
   }
   const start = () => { if (!rafId && visible && !document.hidden) rafId = requestAnimationFrame(frame); };
@@ -369,9 +301,14 @@ copyBtn.addEventListener("click", async () => {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; start(); }).observe(hero);
   document.addEventListener("visibilitychange", start);
 
-  let resizeTimer;
-  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 150); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(measureChars);
+  // Se recalcula cuando cambia el tamaño del banner (rotar el celular, barra del navegador, etc.)
+  let resizeTimer, lastW = 0, lastH = 0;
+  new ResizeObserver(() => {
+    if (hero.clientWidth === lastW && Math.abs(hero.clientHeight - lastH) < 80) return;
+    lastW = hero.clientWidth; lastH = hero.clientHeight;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  }).observe(hero);
 
   resize();
   start();

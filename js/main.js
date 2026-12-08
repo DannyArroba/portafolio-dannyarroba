@@ -90,6 +90,47 @@ const counterObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observe(el));
 
+// Barras de habilidades: el porcentaje sube junto con la barra
+const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll(".skill__pct").forEach((el) => {
+      const target = Number(el.dataset.pct);
+      if (prefersReduced) return (el.textContent = target + "%");
+      const duration = 1600;
+      const t0 = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - t0) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + "%";
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    skillObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll(".skill-card").forEach((card) => skillObserver.observe(card));
+
+// Burbujas que suben desde las olas de los separadores
+if (!prefersReduced) {
+  document.querySelectorAll(".divider").forEach((divider) => {
+    const count = window.innerWidth < 600 ? 6 : 12;
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement("span");
+      const size = 6 + Math.random() * 16;
+      b.className = "bubble";
+      b.style.width = b.style.height = size + "px";
+      b.style.left = Math.random() * 100 + "%";
+      b.style.setProperty("--drift", (Math.random() * 40 - 20).toFixed(0) + "px");
+      b.style.animationDuration = (5 + Math.random() * 6).toFixed(1) + "s";
+      b.style.animationDelay = (-Math.random() * 10).toFixed(1) + "s";
+      divider.appendChild(b);
+    }
+  });
+}
+
 // Link activo en el menú según la sección visible
 const sections = document.querySelectorAll("main section[id]");
 const navLinks = menu.querySelectorAll("a:not(.btn)");

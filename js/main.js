@@ -77,18 +77,19 @@ const counterObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
     const el = entry.target;
-    const target = Number(el.dataset.count);
+    // Cuenta los elementos reales de la página (proyectos, tecnologías) para que el número siempre coincida
+    const target = document.querySelectorAll(el.dataset.countOf).length;
     let value = 0;
     const step = () => {
       value++;
-      el.textContent = value + "+";
+      el.textContent = value;
       if (value < target) setTimeout(step, 1200 / target);
     };
     step();
     counterObserver.unobserve(el);
   });
 }, { threshold: 0.6 });
-document.querySelectorAll("[data-count]").forEach((el) => counterObserver.observe(el));
+document.querySelectorAll("[data-count-of]").forEach((el) => counterObserver.observe(el));
 
 // Barras de habilidades: el porcentaje sube junto con la barra
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -97,7 +97,7 @@
           </p>
           <p>
             Trabajo tanto en el <strong>frontend</strong> con React y Tailwind como en el
-            <strong>backend</strong> con Node.js y PHP, y despliego mis proyectos con Docker.
+            <strong>backend</strong> con Node.js, PHP y MySQL, y despliego mis proyectos con Docker y hosting compartido.
             Mi tesis de grado consistió en un sistema de registro de asistencia mediante
             <strong>reconocimiento facial</strong> desplegado en un servidor universitario,
             usando el modelo <strong>SSD Tiny Face</strong> para la detección de rostros.
@@ -114,8 +114,8 @@
             <li><span>🕒</span> Horario flexible</li>
           </ul>
           <div class="stats">
-            <div class="stat"><span class="stat__num" data-count="5">0</span><span class="stat__label">Proyectos destacados</span></div>
-            <div class="stat"><span class="stat__num" data-count="10">0</span><span class="stat__label">Tecnologías</span></div>
+            <div class="stat"><span class="stat__num" data-count-of=".project">0</span><span class="stat__label">Proyectos destacados</span></div>
+            <div class="stat"><span class="stat__num" data-count-of=".skill">0</span><span class="stat__label">Tecnologías</span></div>
             <div class="stat"><span class="stat__num">100%</span><span class="stat__label">Compromiso</span></div>
           </div>
         </div>
@@ -134,10 +134,11 @@
         <div class="timeline">
           <article class="timeline__item reveal">
             <span class="timeline__badge">Desarrollo full stack</span>
-            <h3>Tienda web para local comercial</h3>
+            <h3>Local Comercial Tres Hermanos</h3>
             <p class="timeline__place">Francisco de Orellana, Ecuador</p>
-            <p>Desarrollo completo de la tienda en línea de un negocio local: catálogo, interfaz responsiva y backend propio, empaquetado con Docker.</p>
-            <ul class="tags"><li>React</li><li>Tailwind</li><li>Node.js</li><li>PHP</li><li>Docker</li></ul>
+            <p>Desarrollo completo del sistema de tienda e inventario de un negocio local (<strong>lc3brothers.com</strong>): punto de venta, inventario, proveedores, dashboard financiero y permisos del personal, desplegado en Hostinger.</p>
+            <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind</li><li>PHP</li><li>MySQL</li></ul>
+            <a class="link-arrow" href="https://github.com/DannyArroba/local-comercial-3-hermanos" target="_blank" rel="noopener">Ver código en GitHub →</a>
           </article>
           <article class="timeline__item reveal">
             <span class="timeline__badge">Proyecto de titulación</span>
@@ -348,8 +349,17 @@
             <ul class="tags"><li>React</li><li>Node.js</li><li>MySQL</li><li>TensorFlow.js</li><li>SSD Tiny Face</li><li>Docker</li></ul>
             <div class="project__links"><a class="project__btn" href="https://github.com/DannyArroba/asistencia-facial-ssd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg> Ver código</a></div>
           </article>
-          <article class="project reveal" data-cat="web">
+          <article class="project reveal" data-cat="fullstack ecommerce">
             <span class="project__num" aria-hidden="true">02</span>
+            <span class="project__type">Full stack · Punto de venta</span>
+            <h3 class="project__title">Local Comercial Tres Hermanos</h3>
+            <p class="project__sub">lc3brothers.com</p>
+            <p class="project__desc">Sistema de tienda e inventario para un negocio de Francisco de Orellana: punto de venta con códigos de barras, inventario y abastecimientos, clientes, proveedores, dashboard financiero y permisos del personal.</p>
+            <ul class="tags"><li>React</li><li>Vite</li><li>Tailwind</li><li>PHP</li><li>MySQL</li></ul>
+            <div class="project__links"><a class="project__btn project__btn--primary" href="https://lc3brothers.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg> Visitar sitio</a><a class="project__btn" href="https://github.com/DannyArroba/local-comercial-3-hermanos" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg> Ver código</a></div>
+          </article>
+          <article class="project reveal" data-cat="web">
+            <span class="project__num" aria-hidden="true">03</span>
             <span class="project__type">Sitio web · Turismo</span>
             <h3 class="project__title">Mera Ecuador</h3>
             <p class="project__sub">meraecuador.com</p>
@@ -358,7 +368,7 @@
             <div class="project__links"><a class="project__btn project__btn--primary" href="https://meraecuador.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg> Visitar sitio</a></div>
           </article>
           <article class="project reveal" data-cat="ecommerce">
-            <span class="project__num" aria-hidden="true">03</span>
+            <span class="project__num" aria-hidden="true">04</span>
             <span class="project__type">E-commerce · Dropshipping</span>
             <h3 class="project__title">Ryvenly</h3>
             <p class="project__sub">ryvenly.com</p>
@@ -367,22 +377,13 @@
             <div class="project__links"><a class="project__btn project__btn--primary" href="https://ryvenly.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg> Visitar tienda</a></div>
           </article>
           <article class="project reveal" data-cat="fullstack">
-            <span class="project__num" aria-hidden="true">04</span>
+            <span class="project__num" aria-hidden="true">05</span>
             <span class="project__type">Full stack · Salud y deporte</span>
             <h3 class="project__title">Progreso Fit</h3>
             <p class="project__sub">Plataforma para gimnasio</p>
             <p class="project__desc">Plataforma para un entrenador y la comunidad de su gimnasio: registra semana a semana el aumento o la bajada de peso y muestra la trazabilidad del progreso de cada persona.</p>
             <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Gráficas</li></ul>
             <div class="project__links"><span class="project__private"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v3h6V7a3 3 0 0 0-3-3z"/></svg> Proyecto privado</span></div>
-          </article>
-          <article class="project reveal" data-cat="fullstack ecommerce">
-            <span class="project__num" aria-hidden="true">05</span>
-            <span class="project__type">Full stack · E-commerce</span>
-            <h3 class="project__title">Tienda local</h3>
-            <p class="project__sub">Francisco de Orellana</p>
-            <p class="project__desc">Tienda en línea para un local comercial de la ciudad, con frontend moderno y backend propio empaquetado en contenedores.</p>
-            <ul class="tags"><li>React</li><li>Tailwind</li><li>PHP</li><li>Node.js</li><li>Docker</li></ul>
-            <div class="project__links"><span class="project__private"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v3h6V7a3 3 0 0 0-3-3z"/></svg> Proyecto para cliente</span></div>
           </article>
         </div>
 

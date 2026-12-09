@@ -41,6 +41,8 @@ img, svg { display: block; }
 .nav__logo img { width: 40px; height: 40px; border-radius: 50%; filter: drop-shadow(0 0 8px rgba(56, 189, 248, .45)); transition: transform .4s; }
 .nav__logo:hover img { transform: rotate(-8deg) scale(1.08); }
 .nav__dot { color: var(--primary); }
+.nav__name { font-size: 1.25rem; letter-spacing: -.01em; white-space: nowrap; }
+@media (max-width: 360px) { .nav__name { font-size: 1.05rem; } }
 .nav__menu { display: flex; align-items: center; gap: 2rem; font-size: .95rem; }
 .nav__menu a:not(.btn) { color: var(--muted); transition: color .2s; }
 .nav__menu a:not(.btn):hover, .nav__menu a.is-active { color: var(--text); }
